@@ -32,10 +32,10 @@ router.post(
 
 router.post('/google', authLimiter, googleAuth);
 
-// protected auth routes (rate-limited)
-router.post('/logout', authenticate, authLimiter, logout);
-router.get('/me', authenticate, apiLimiter, getMe);
-router.put('/change-password', authenticate, authLimiter, changePassword);
-router.post('/refresh', authenticate, apiLimiter, refreshToken);
+// protected auth routes (rate-limited — limiter first to protect auth db lookup)
+router.post('/logout', apiLimiter, authenticate, logout);
+router.get('/me', apiLimiter, authenticate, getMe);
+router.put('/change-password', authLimiter, authenticate, changePassword);
+router.post('/refresh', apiLimiter, authenticate, refreshToken);
 
 module.exports = router;
