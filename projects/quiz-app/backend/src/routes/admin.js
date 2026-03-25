@@ -11,9 +11,10 @@ const {
 } = require('../controllers/adminController');
 const authenticate = require('../middleware/auth');
 const requireRole = require('../middleware/roleCheck');
+const { apiLimiter } = require('../middleware/rateLimiter');
 
 // all admin routes require authentication + admin role
-router.use(authenticate, requireRole('admin'));
+router.use(authenticate, requireRole('admin'), apiLimiter);
 
 router.get('/stats', getPlatformStats);
 router.get('/users', getAllUsers);

@@ -3,6 +3,9 @@ const router = express.Router();
 const { getUserAnalytics, getAdminAnalytics, getQuizAnalytics } = require('../controllers/analyticsController');
 const authenticate = require('../middleware/auth');
 const requireRole = require('../middleware/roleCheck');
+const { apiLimiter } = require('../middleware/rateLimiter');
+
+router.use(apiLimiter);
 
 router.get('/me', authenticate, getUserAnalytics);
 router.get('/admin', authenticate, requireRole('admin'), getAdminAnalytics);

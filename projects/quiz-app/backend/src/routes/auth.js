@@ -4,7 +4,7 @@ const { body } = require('express-validator');
 const { register, login, googleAuth, logout, getMe, changePassword, refreshToken } = require('../controllers/authController');
 const authenticate = require('../middleware/auth');
 const validate = require('../middleware/validate');
-const { authLimiter } = require('../middleware/rateLimiter');
+const { authLimiter, apiLimiter } = require('../middleware/rateLimiter');
 
 // public routes (rate-limited)
 router.post(
@@ -32,10 +32,10 @@ router.post(
 
 router.post('/google', authLimiter, googleAuth);
 
-// protected routes
-router.post('/logout', authenticate, logout);
-router.get('/me', authenticate, getMe);
-router.put('/change-password', authenticate, changePassword);
-router.post('/refresh', authenticate, refreshToken);
+// protected auth routes (rate-limited)
+router.post('/logout', authenticate, authLimiter, logout);
+router.get('/me', authenticate, apiLimiter, getMe);
+router.put('/change-password', authenticate, authLimiter, changePassword);
+router.post('/refresh', authenticate, apiLimiter, refreshToken);
 
 module.exports = router;
