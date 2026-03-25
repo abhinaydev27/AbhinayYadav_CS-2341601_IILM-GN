@@ -29,11 +29,12 @@ export default function QuizPlay() {
 
   const totalTime = quiz?.settings?.timeLimit || quiz?.timeLimit || 300;
 
-  // Handle timer expiry
+  // Handle timer expiry — captured via ref to avoid stale closure
+  const handleSubmitRef = useRef(null);
   const handleExpire = useCallback(() => {
     toast.info("Time's up! Submitting your quiz...");
-    handleSubmit(true);
-  }, [answers]);
+    handleSubmitRef.current?.(true);
+  }, [toast]);
 
   const { timeLeft, isRunning, percentage, formatted, start } = useTimer(totalTime, handleExpire);
 
@@ -127,7 +128,10 @@ export default function QuizPlay() {
     }
   }, [answers, questions, attemptId, id, isSubmitting]);
 
-  if (isLoading) {
+  // Keep ref in sync so handleExpire always calls the latest version
+  handleSubmitRef.current = handleSubmit;
+
+
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-4">
         <div className="w-12 h-12 border-4 border-primary-500 border-t-transparent rounded-full animate-spin" />
