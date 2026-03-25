@@ -4,8 +4,10 @@ const answerSchema = new mongoose.Schema({
   question: { type: mongoose.Schema.Types.ObjectId, ref: 'Question', required: true },
   // indices of selected options (for mcq/multi-correct/true-false)
   selectedOptions: [{ type: Number }],
-  // text entered by user (for fill-blank)
+  // text entered by user for single fill-blank input (legacy)
   textAnswer: { type: String, default: '' },
+  // per-blank answers for multi-blank questions
+  blankAnswers: [{ type: String }],
   isCorrect: { type: Boolean, default: false },
   timeTaken: { type: Number, default: 0 }, // seconds spent on this question
   pointsEarned: { type: Number, default: 0 },

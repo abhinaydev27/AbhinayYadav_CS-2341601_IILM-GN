@@ -104,8 +104,12 @@ const submitAttempt = async (req, res) => {
         const selected = [...(ans.selectedOptions || [])].sort();
         isCorrect = JSON.stringify(correctIdxs) === JSON.stringify(selected);
       } else if (question.type === 'fill-blank') {
-        const expected = (question.blanks || []).map((b) => b.toLowerCase());
-        const given = (ans.textAnswer || '').toLowerCase().trim().split(',').map((s) => s.trim());
+        const expected = (question.blanks || []).map((b) => b.toLowerCase().trim());
+        // accept either an array of blank answers or a comma-separated string
+        const rawAnswers = Array.isArray(ans.blankAnswers)
+          ? ans.blankAnswers
+          : (ans.textAnswer || '').split(',');
+        const given = rawAnswers.map((s) => s.toLowerCase().trim());
         isCorrect = JSON.stringify(expected) === JSON.stringify(given);
       }
 

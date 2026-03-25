@@ -13,8 +13,8 @@ const authenticate = require('../middleware/auth');
 const requireRole = require('../middleware/roleCheck');
 const { apiLimiter } = require('../middleware/rateLimiter');
 
-// all admin routes require authentication + admin role
-router.use(authenticate, requireRole('admin'), apiLimiter);
+// all admin routes: rate limit first, then authenticate and authorize
+router.use(apiLimiter, authenticate, requireRole('admin'));
 
 router.get('/stats', getPlatformStats);
 router.get('/users', getAllUsers);

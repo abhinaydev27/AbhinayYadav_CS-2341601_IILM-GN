@@ -23,7 +23,7 @@ const questionSchema = new mongoose.Schema(
     explanation: { type: String, default: '' },
 
     media: {
-      type: { type: String, enum: ['image', 'video', ''] , default: '' },
+      type: { type: String, enum: ['image', 'video', ''], default: '' },
       url: { type: String, default: '' },
     },
 

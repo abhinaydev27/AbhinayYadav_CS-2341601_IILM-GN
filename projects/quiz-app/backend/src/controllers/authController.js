@@ -58,9 +58,11 @@ const googleAuth = async (req, res) => {
 
     let user = await User.findOne({ $or: [{ googleId }, { email }] });
     if (!user) {
-      // create a new account; no password for OAuth users
-      const username = email.split('@')[0] + Math.floor(Math.random() * 1000);
-      user = await User.create({ username, email, googleId, avatar: picture, role: 'player' });
+    // generate a username from the email prefix with fallback uniqueness via googleId suffix
+    const baseUsername = email.split('@')[0].replace(/[^a-zA-Z0-9_]/g, '');
+    const suffix = googleId.slice(-6); // last 6 chars of googleId are unique enough
+    const username = `${baseUsername}_${suffix}`;
+    user = await User.create({ username, email, googleId, avatar: picture, role: 'player' });
     } else if (!user.googleId) {
       user.googleId = googleId;
       await user.save();
