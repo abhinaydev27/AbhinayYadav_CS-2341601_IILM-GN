@@ -294,3 +294,23 @@ reviewBtn.addEventListener("click", () => {
 backBtn.addEventListener("click", () => {
   showScreen(resultScreen);
 });
+
+// --- Keyboard Navigation ---
+document.addEventListener("keydown", (e) => {
+  // Only active on the quiz screen
+  if (quizScreen.classList.contains("hidden")) return;
+
+  const keyMap = { "1": 0, "2": 1, "3": 2, "4": 3, "a": 0, "b": 1, "c": 2, "d": 3 };
+  const key = e.key.toLowerCase();
+
+  if (key in keyMap) {
+    const idx = keyMap[key];
+    if (userAnswers[currentIndex] === null && idx < questions[currentIndex].options.length) {
+      selectAnswer(idx);
+    }
+  } else if (e.key === "ArrowRight" || e.key === "Enter") {
+    if (!nextBtn.disabled) nextBtn.click();
+  } else if (e.key === "ArrowLeft") {
+    if (!prevBtn.disabled) prevBtn.click();
+  }
+});
