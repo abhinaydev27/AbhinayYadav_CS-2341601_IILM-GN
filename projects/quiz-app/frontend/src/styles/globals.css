@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --primary: #7C3AED;
+    --accent: #06B6D4;
+  }
+  body {
+    @apply font-sans antialiased transition-colors duration-300;
+  }
+  html.dark body {
+    @apply bg-[#0F0F1A] text-gray-100;
+  }
+  html:not(.dark) body {
+    @apply bg-[#F8F7FF] text-gray-900;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl;
+  }
+  .glass-card-light {
+    @apply bg-white/80 backdrop-blur-md border border-gray-200 rounded-2xl shadow-lg;
+  }
+  .btn-primary {
+    @apply bg-gradient-to-r from-primary-600 to-primary-500 text-white font-semibold px-6 py-3 rounded-xl
+           hover:from-primary-700 hover:to-primary-600 hover:-translate-y-0.5
+           transition-all duration-200 shadow-lg shadow-primary-500/30 active:scale-95;
+  }
+  .btn-secondary {
+    @apply bg-white/10 text-gray-200 border border-white/20 font-semibold px-6 py-3 rounded-xl
+           hover:bg-white/20 hover:-translate-y-0.5 transition-all duration-200 active:scale-95;
+  }
+  .input-field {
+    @apply w-full bg-white/5 border border-white/20 rounded-xl px-4 py-3 text-gray-100
+           placeholder-gray-500 focus:outline-none focus:border-primary-500 focus:ring-2
+           focus:ring-primary-500/20 transition-all duration-200;
+  }
+  .input-field-light {
+    @apply w-full bg-white border border-gray-300 rounded-xl px-4 py-3 text-gray-900
+           placeholder-gray-400 focus:outline-none focus:border-primary-500 focus:ring-2
+           focus:ring-primary-500/20 transition-all duration-200;
+  }
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary-400 to-accent-400 bg-clip-text text-transparent;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(139, 92, 246, 0.4); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(139, 92, 246, 0.7); }
